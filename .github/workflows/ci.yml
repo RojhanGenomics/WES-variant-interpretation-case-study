@@ -1,0 +1,63 @@
+name: Bioinformatics CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install pandas numpy
+
+      - name: Validate repository structure
+        run: |
+          echo "Checking repository structure..."
+          ls -R
+          test -f README.md || exit 1
+          test -d report || exit 1
+          test -d figures || exit 1
+          test -d data || exit 1
+
+      - name: Validate VCF file
+        run: |
+          echo "Validating VCF formatting..."
+          if [ -f data/sample_annotated_variants.vcf ]; then
+            grep -q "#CHROM" data/sample_annotated_variants.vcf && echo "VCF OK" || echo "Invalid VCF"
+          else
+            echo "No VCF file found (skipping validation)"
+          fi
+
+      - name: Validate ACMG table
+        run: |
+          echo "Checking ACMG evidence table..."
+          if [ -f tables/ACMG_evidence_table.csv ]; then
+            head -n 1 tables/ACMG_evidence_table.csv | grep -q "Gene" && echo "ACMG table OK"
+          else
+            echo "No ACMG table found (optional)"
+          fi
+
+      - name: Check for required directories
+        run: |
+          for dir in figures report data tables; do
+            if [ ! -d "$dir" ]; then
+              echo "Warning: $dir directory missing"
+            fi
+          done
+
+      - name: Success message
+        run: echo "✅ Repository validation completed successfully!"

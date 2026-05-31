@@ -1,0 +1,8 @@
+Gene,Variant,ACMG_Code,Evidence,Strength,Classification
+SCN2A,c.4765A>G,PM2,Absent from population databases,Moderate,Likely Pathogenic
+SCN2A,c.4765A>G,PP3,Multiple computational predictions support deleterious effect,Supporting,Likely Pathogenic
+SCN2A,c.4765A>G,PP4,Phenotype highly specific for disease (neurodevelopmental delay + epilepsy),Supporting,Likely Pathogenic
+SCN2A,c.4765A>G,PS2,Confirmed de novo mutation,Strong,Likely Pathogenic
+FBN1,c.3413G>A,PS3,Well-established functional studies impair fibrillin-1 secretion,Strong,Pathogenic
+FBN1,c.3413G>A,PM2,Absent from gnomAD population databases,Moderate,Pathogenic
+FBN1,c.3413G>A,PP3,Multiple computational tools (PolyPhen-2,SIFT,REVEL) predict deleterious effect,Supporting,Pathogenic

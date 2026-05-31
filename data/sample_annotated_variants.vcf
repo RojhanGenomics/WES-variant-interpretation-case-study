@@ -1,0 +1,13 @@
+##fileformat=VCFv4.2
+##source=WES_pipeline_v1.0
+##reference=GRCh38
+##INFO=<ID=GENE,Number=1,Type=String,Description="Gene name">
+##INFO=<ID=TRANSCRIPT,Number=1,Type=String,Description="Transcript ID">
+##INFO=<ID=AA_CHANGE,Number=1,Type=String,Description="Amino acid change">
+##INFO=<ID=CLINVAR,Number=1,Type=String,Description="ClinVar classification">
+##INFO=<ID=GNOMAD_AF,Number=1,Type=Float,Description="gnomAD allele frequency">
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO
+1	166166211	.	A	G	100	PASS	GENE=SCN2A;TRANSCRIPT=NM_001040143;AA_CHANGE=p.Asn1589Ser;CLINVAR=Likely_pathogenic;GNOMAD_AF=0.00001
+7	117559593	.	C	T	99	PASS	GENE=CFTR;TRANSCRIPT=NM_000492;AA_CHANGE=p.Phe508del;CLINVAR=Pathogenic;GNOMAD_AF=0.0004
+16	89279849	.	G	A	85	PASS	GENE=ANKRD11;TRANSCRIPT=NM_013275;AA_CHANGE=p.Arg2512His;CLINVAR=VUS;GNOMAD_AF=0.0002
+15	48700001	.	G	A	98	PASS	GENE=FBN1;TRANSCRIPT=NM_000138;AA_CHANGE=p.Arg1138His;CLINVAR=Pathogenic;GNOMAD_AF=0.0
